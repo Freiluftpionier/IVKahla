@@ -1,0 +1,48 @@
+# ---- Deine vorhandenen Umgebungsvariablen ----
+SetEnv TARGET_EMAIL "info@kahla-international.de"
+SetEnv MAIL_FROM "Internationaler Verein Kahla e.V. <info@kahla-international.de>"
+
+# ---- Wartungsmodus aktivieren ----
+ErrorDocument 503 /maintenance/
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  RewriteCond %{REQUEST_URI} !^/maintenance/?$ [NC]
+  RewriteCond %{REQUEST_URI} !^/maintenance/index\.html$ [NC]
+  RewriteCond %{REQUEST_URI} !^/robots\.txt$ [NC]
+  RewriteRule ^ - [R=503,L]
+</IfModule>
+
+# ---- Caching aktivieren ----
+<IfModule mod_expires.c>
+  ExpiresActive On
+
+  # Standard – kurz
+  ExpiresDefault "access plus 1 day"
+
+  # Statische Assets – lang
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/gif "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set Retry-After "86400" "expr=%{REQUEST_STATUS} == 503"
+  Header always set X-Robots-Tag "noindex, nofollow, noarchive" "expr=%{REQUEST_STATUS} == 503"
+
+  # Lange Cache-Dauer für statische Dateien
+  <FilesMatch "\.(?:js|css|png|jpe?g|gif|svg|webp|ico)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # HTML kurz cachen (sonst riskierst du veraltete Seiten)
+  <FilesMatch "\.(?:html?)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>
