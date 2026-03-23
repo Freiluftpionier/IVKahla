@@ -1,16 +1,1926 @@
 ---
+import Layout from '../layouts/Layout.astro';
+
+const languages = {
+	de: {
+		header: {
+			tagline: 'Internationaler Verein',
+			title: 'Kahla e.V.',
+			cta: 'Mitmachen',
+			nav: {
+				start: 'Start',
+				verein: 'Der Verein',
+				partner: 'Partnerschaften',
+				impressionen: 'Impressionen',
+				erinnerung: 'Erinnerung',
+				projekte: 'Projekte',
+				mitmachen: 'Mitmachen',
+				kontakt: 'Kontakt',
+			},
+		},
+		hero: {
+			highlight: 'INSPIRATION AUS EUROPA',
+			title: 'Blick über den Tellerrand. Zusammenhalt vor Ort.',
+			paragraphs: [
+				'Wir verbinden Kahla mit Europa. Nach einer Phase der Neuorientierung starten wir wieder durch: Mit gelebter Erinnerungskultur, internationalen Begegnungen und Bildungsfahrten nach Italien, die bereits stattfanden und bei passender Gelegenheit wieder aufgenommen werden.',
+				'Unsere ehrenamtliche Städtepartnerschaft mit Castelnovo ne’Monti macht Kahla sichtbar und schafft Bildungsfahrten, Begegnungen und Verantwortung für Europa.',
+			],
+			badge: '★ Unsere Studienfahrt ist als Bildungsurlaub in Thüringen anerkannt.',
+			currentOffer: {
+				label: 'Aktuell',
+				title: 'Bildungsfahrten',
+				details: 'Wir haben Bildungsfahrten nach Castelnovo ne’ Monti durchgeführt; weitere Fahrten planen wir, sobald es passt.',
+				button: 'Kontakt aufnehmen',
+			},
+			buttons: {
+				primary: 'Mitmachen',
+				secondary: 'Unsere Projekte',
+			},
+			flyerLabel: 'Infoflyer',
+			flyerDescription: 'Alle Infos kompakt als PDF.',
+			flyerDownload: 'Flyer herunterladen (PDF)',
+			},
+		verein: {
+			title: 'Kahlas Brücke nach Europa',
+			intro:
+				'Der Internationale Verein Kahla e.V. ist der zivilgesellschaftliche Motor für den Austausch in unserer Stadt. Wir sind ein unabhängiges Team aus überzeugten Europäern, das ehrenamtlich Verantwortung übernimmt.',
+			body:
+				'Wir sind nicht der offizielle Städtepartnerschaftsverein der Stadt – wir sind die zivilgesellschaftliche Ergänzung. Wenn offizielle Protokolle enden, beginnt unsere Arbeit: Wir sorgen für die persönliche Begegnung zwischen den Menschen aus Kahla und unseren europäischen Gästen.',
+			reasonTitle: 'Warum wir das tun',
+			reason:
+				'Direkte Begegnungen schaffen Vertrauen, verbinden Vergangenheit und Zukunft und stärken den Zusammenhalt in unserer Stadt.',
+			closing: 'Gemeinsam bleiben wir neugierig, lernen voneinander und halten Kahla offen zur Welt.',
+			values: [
+				{ icon: 'fa-solid fa-hands-holding-heart', label: 'Herzliche Gastgeber' },
+				{ icon: 'fa-solid fa-comments', label: 'Echte Begegnung' },
+				{ icon: 'fa-solid fa-earth-europe', label: 'Europa in Thüringen' },
+			],
+		},
+		partner: {
+			title: 'Partnerschaften & internationale Verbindungen',
+			intro:
+				'Viele Beziehungen, die wir heute pflegen, sind über Jahrzehnte gewachsen – besonders zu unserer Partnerstadt Castelnovo ne’Monti in der Emilia-Romagna.',
+			story:
+				'Die Geschichte zwischen beiden Orten ist bewegend: Während des Zweiten Weltkriegs wurden Menschen aus Italien nach Kahla verschleppt. Aus dieser schweren Vergangenheit sind heute Begegnungen, Freundschaften und Projekte entstanden.',
+			cards: [
+				{ title: 'Gemeinschaft stärken', text: 'Wir begleiten Delegationen, vernetzen Partner und schaffen Vertrauen.' },
+				{ title: 'Erinnern & Verstehen', text: 'Vergangenheit wachhalten, Verantwortung teilen und daraus lernen.' },
+				{ title: 'Austausch erleben', text: 'Workshops, Klassenfahrten und Begegnungen quer durch Europa.' },
+			],
+			activitiesTitle: 'Unsere Aktivitäten in den Partnerregionen',
+			activities: [
+				'Teilnahme am Festa della Liberazione (25. April)',
+				'Workshops & Jugendbegegnungen',
+				'Ausstellungen & Kulturprogramme',
+				'Hostings von Delegationen aus Castelnovo, Belgien, Frankreich',
+				'Gemeinsame Bildungsfahrten',
+				'Projekte rund um Erinnerungskultur',
+			],
+		},
+		memory: {
+			title: 'Erinnerungskultur & Zusammenarbeit mit dem GFW Walpersberg',
+			intro:
+				'Erinnern heißt Verantwortung übernehmen. Gemeinsam mit dem Geschichts- und Forschungsverein Walpersberg e.V. arbeiten wir daran, die Geschichte des ehemaligen NS-Rüstungswerks REIMAHG aufzuarbeiten und lebendig zu vermitteln.',
+			body:
+				'Wir begleiten Gedenkveranstaltungen, unterstützen Projekte von Schulen und Vereinen und betreuen internationale Gäste, die nach Kahla kommen, um die Wege ihrer Vorfahren nachzuvollziehen.',
+			closing:
+				'Das Gedenken verbindet uns bis heute mit Menschen aus ganz Europa – und zeigt, warum gemeinsames Engagement wichtig bleibt.',
+		},
+		projects: {
+			title: 'Unsere Projekte',
+			intro:
+				'Unsere Veranstaltungen sind gezielt kuratiert: Wir gestalten die Internationalen Abende, bringen Kultur & Begegnung nach Kahla und organisierten Bildungsfahrten nach Castelnovo ne’ Monti; weitere Fahrten prüfen wir, sobald es passt.',
+			goalsTitle: 'Unsere Ziele',
+			goals: ['Menschen verbinden', 'Neues entdecken', 'Nachbarschaften stärken', 'Vielfalt sichtbar machen'],
+			examplesTitle: 'Beispiele',
+			examples: ['Internationaler Abend', 'Mitmach-Workshops', 'Sprachcafé', 'Schulprojekte', 'Gemeinsame Wanderungen & Fahrten'],
+			cards: [
+				{
+					icon: 'fa-solid fa-champagne-glasses',
+					title: 'Gastgeber der Gedenkfeiern',
+					text: 'Das Herzstück unserer Arbeit: Wenn im April internationale Gäste zum Gedenken an die REIMAHG-Opfer anreisen, organisieren wir das Rahmenprogramm. Wir gestalten die Internationalen Abende, bei denen Angehörige, Gäste und Kahlaer bei Musik und Essen ins Gespräch kommen und Freundschaften schließen.',
+				},
+				{
+					icon: 'fa-solid fa-bus',
+					title: 'Bildungsfahrten nach Italien',
+					text: 'Unsere Fahrten verbinden Erinnerungskultur und Begegnung. Sie wurden als Bildungsurlaub anerkannt, und wir sind bereit, sie bei passender Gelegenheit erneut anzubieten.',
+				},
+				{
+					icon: 'fa-solid fa-music',
+					title: 'Kultur in Kahla',
+					text: 'Wir organisieren Konzerte (z.B. Gospel, Jazz), kuratieren Ausstellungen im Stadtmuseum und bringen internationale Künstlerinnen und Künstler nach Kahla.',
+				},
+			],
+		},
+		join: {
+			title: 'Gestalte den Neustart mit uns!',
+			intro:
+				'Du findest, dass Kahla weltoffen bleiben muss? Du hast Lust, internationale Gäste willkommen zu heißen oder bei der Organisation der nächsten Reise zu helfen? Wir laden dich ein, Teil unseres Netzwerks zu werden. Unterstütze uns dabei, die nächsten Internationalen Abende vorzubereiten oder bringe deine eigenen Ideen ein.',
+			reasonsTitle: 'Warum mitmachen?',
+			reasons: [
+				'Helfe beim Organisieren der internationalen Begegnungen',
+				'Erhalte Zugang zu unserem europäischen Netzwerk',
+				'Bringe deine Ideen für ein buntes Kahla ein',
+			],
+			button: 'Jetzt mitgestalten',
+			altOption: 'Ich möchte erst mal informiert werden',
+			modal: {
+				title: 'Mitglied werden & Kontakt aufnehmen',
+				intro: 'Wir freuen uns über Menschen, die sich verbindlich einbringen möchten. Die Jahresmitgliedschaft kostet 18 €.',
+				membershipNote: 'Die Mitgliedschaft im Internationalen Verein Kahla e.V. beträgt 18 € pro Jahr.',
+				fields: {
+					name: 'Name',
+					email: 'E-Mail',
+					phone: 'Telefonnummer',
+					message: 'Wie möchtest du dich engagieren?',
+				},
+				placeholders: {
+					name: 'Vor- und Nachname',
+					email: 'you@example.com',
+					phone: '+49 ...',
+					message: 'Beschreibe kurz, wobei du mitmachen willst',
+				},
+				checkboxes: {
+					member: 'Ja, ich will wirklich Mitglied werden und kenne den Beitrag von 18 € pro Jahr.',
+					privacy: 'Ich habe die Datenschutzhinweise gelesen und stimme der Verarbeitung meiner Daten zu.',
+				},
+				submit: 'Mitgliedsanfrage senden',
+				cancel: 'Abbrechen',
+			},
+		},
+		contact: {
+			title: 'Komm gern auf uns zu',
+			intro:
+				'Ob Fragen zu Veranstaltungen, Interesse an einer Reise oder Lust mitzuwirken – wir sind für dich da.',
+			details: [
+				{ label: 'E-Mail', value: 'info@kahla-international.de' },
+				{ label: 'Adresse', value: 'Oberbachweg 19a, 07768 Kahla' },
+				{ label: 'Instagram', value: '@ivk_kahla' },
+			],
+			form: {
+				nameLabel: 'Name',
+				emailLabel: 'E-Mail',
+				messageLabel: 'Nachricht',
+				button: 'Nachricht senden',
+				placeholders: {
+					name: 'Dein Name',
+					email: 'you@example.com',
+					message: 'Wie möchtest du dich einbringen?',
+				},
+			},
+		},
+		forms: {
+			status: {
+				sending: 'Wir senden deine Nachricht ...',
+				success: 'Vielen Dank! Wir melden uns.',
+				error: 'Es gab ein Problem beim Senden.',
+			},
+		},
+		footer: {
+			social: {
+				instagram: 'Instagram',
+				facebook: 'Facebook',
+			},
+		},
+	},
+	en: {
+		header: {
+			tagline: 'International Association',
+			title: 'Kahla e.V.',
+			cta: 'Get involved',
+			nav: {
+				start: 'Home',
+				verein: 'About',
+				partner: 'Partner cities',
+				impressionen: 'Impressions',
+				erinnerung: 'Remembrance',
+				projekte: 'Projects',
+				mitmachen: 'Join us',
+				kontakt: 'Contact',
+			},
+		},
+			hero: {
+				highlight: 'INSPIRATION FROM EUROPE',
+				title: 'Looking beyond, staying connected at home.',
+				paragraphs: [
+					'We connect people from Kahla and Europe through encounters, trips, joint projects, and a vibrant culture of remembrance.',
+					'That is how we open up new perspectives for our town and demonstrate why exchange and solidarity matter today.',
+				],
+				badge: '★ Our study trip is recognized as educational leave in Thuringia.',
+				currentOffer: {
+					label: 'Now',
+					title: 'Educational trips',
+					details: 'We have run educational trips to Castelnovo ne’Monti and remain open to future journeys when the time is right.',
+					button: 'Contact us',
+				},
+			buttons: {
+				primary: 'Get involved',
+				secondary: 'Our projects',
+			},
+			flyerLabel: 'Info flyer',
+			flyerDescription: 'All key details as a PDF.',
+			flyerDownload: 'Download flyer (PDF)',
+			},
+		verein: {
+			title: 'Who we are',
+			intro:
+				'The International Association Kahla e.V. was founded in 2019 to foster cooperation between Kahla and different regions in Europe. We work on a voluntary basis and remain independent from the official twin-city association.',
+			body:
+				'Still, we help encounters happen – between people, associations, schools, and partner towns in Italy, France, Belgium, and beyond.',
+			reasonTitle: 'Why we do it',
+			reason:
+				'Direct encounters create trust, link past and future, and strengthen cohesion in our town.',
+			closing: 'Together we stay curious, learn from each other, and stay open to the world.',
+			values: [
+				{ icon: 'fa-solid fa-handshake-simple', label: 'Encounters' },
+				{ icon: 'fa-solid fa-heart', label: 'Responsibility' },
+				{ icon: 'fa-solid fa-earth-europe', label: 'Europe at home' },
+			],
+		},
+		partner: {
+			title: 'Partner cities & international ties',
+			intro:
+				'Many of our relations have grown over decades – especially with Castelnovo ne’Monti in Emilia-Romagna.',
+			story:
+				'The shared history is moving: during World War II people from Italy were deported to Kahla. Today we turn that past into encounters, friendships, and projects.',
+			cards: [
+				{ title: 'Strengthen community', text: 'Accompany delegations, connect partners, build trust.' },
+				{ title: 'Remember & understand', text: 'Keep memories alive and share responsibility.' },
+				{ title: 'Experience exchange', text: 'Workshops, school visits, and meetings across Europe.' },
+			],
+			activitiesTitle: 'Activities in partner regions',
+			activities: [
+				'Participation at Festa della Liberazione',
+				'Workshops & youth encounters',
+				'Exhibitions & cultural programs',
+				'Hosting delegations from Castelnovo, Belgium, France',
+				'Joint study trips',
+				'Remembrance projects',
+			],
+		},
+		memory: {
+			title: 'Culture of remembrance & GFW Walpersberg',
+			intro:
+				'Remembering means taking responsibility. Together with the Walpersberg history association we keep the stories of the former REIMAHG armament site alive.',
+			body:
+				'We support commemorations, school projects, and guests tracing the paths of their relatives.',
+			closing: 'This memory still connects us with people all over Europe.',
+		},
+		projects: {
+			title: 'Projects & local actions',
+			intro:
+				'Language cafés, cultural evenings, workshops, encounters, and family events – we create spaces for everyone, and we have run educational trips to Castelnovo ne’ Monti; more journeys are possible when the time is right.',
+			goalsTitle: 'Goals',
+			goals: ['Connect people', 'Discover new things', 'Strengthen neighbourhoods', 'Make diversity visible'],
+			examplesTitle: 'Examples',
+			examples: ['International evening', 'Hands-on workshops', 'Language café', 'Student projects', 'Joint hikes & trips'],
+			cards: [
+				{ icon: 'fa-solid fa-book-open', title: 'Language cafés', text: 'Practice languages and build friendships.' },
+				{ icon: 'fa-solid fa-screwdriver-wrench', title: 'Workshops', text: 'Creative labs for schools and families.' },
+				{ icon: 'fa-solid fa-globe-europe', title: 'Culture nights', text: 'Music, food, and stories from our partner regions.' },
+			],
+		},
+		join: {
+			title: 'Join us – we look forward to you!',
+			intro:
+				'Bring ideas, time, or curiosity. Becoming a member is easy and you decide how active you want to be.',
+			reasonsTitle: 'Why join?',
+			reasons: ['Support international encounters', 'Strengthen social cohesion in Kahla', 'Enable projects for young people', 'Stand up for openness and diversity'],
+			button: 'Open membership form',
+			altOption: 'Keep me informed first',
+			modal: {
+				title: 'Become a member & get in touch',
+				intro: 'We love to work with people who commit to our mission. Annual membership is €18.',
+				membershipNote: 'Membership with International Association Kahla e.V. costs €18 per year.',
+				fields: {
+					name: 'Name',
+					email: 'Email',
+					phone: 'Phone number',
+					message: 'How would you like to contribute?',
+				},
+				placeholders: {
+					name: 'Full name',
+					email: 'you@example.com',
+					phone: '+49 ...',
+					message: 'Tell us briefly how you want to help',
+				},
+				checkboxes: {
+					member: 'Yes, I truly want to become a member and accept the €18 yearly fee.',
+					privacy: 'I read the privacy notice and agree to the processing of my data.',
+				},
+				submit: 'Send membership request',
+				cancel: 'Cancel',
+			},
+		},
+		contact: {
+			title: 'Get in touch',
+			intro: 'Questions about events, trips, or volunteering? We are here for you.',
+			details: [
+				{ label: 'Email', value: 'info@kahla-international.de' },
+				{ label: 'Address', value: 'Oberbachweg 19a, 07768 Kahla' },
+				{ label: 'Instagram', value: '@ivk_kahla' },
+			],
+			form: {
+				nameLabel: 'Name',
+				emailLabel: 'Email',
+				messageLabel: 'Message',
+				button: 'Send message',
+				placeholders: {
+					name: 'Your name',
+					email: 'you@example.com',
+					message: 'How would you like to contribute?',
+				},
+			},
+		},
+		forms: {
+			status: {
+				sending: 'We are sending your message ...',
+				success: 'Thank you! We will be in touch.',
+				error: 'Something went wrong while sending.',
+			},
+		},
+		footer: {
+			social: {
+				instagram: 'Instagram',
+				facebook: 'Facebook',
+			},
+		},
+	},
+	it: {
+		header: {
+			tagline: 'Associazione Internazionale',
+			title: 'Kahla e.V.',
+			cta: 'Partecipa',
+			nav: {
+				start: 'Inizio',
+				verein: 'Il club',
+				partner: 'Città partner',
+				impressionen: 'Impressioni',
+				erinnerung: 'Memoria',
+				projekte: 'Progetti',
+				mitmachen: 'Partecipa',
+				kontakt: 'Contatti',
+			},
+		},
+			hero: {
+				highlight: 'ISPIRAZIONE DALL’EUROPA',
+				title: 'Guardiamo lontano per agire vicino.',
+				paragraphs: [
+					'Unire persone di Kahla e dell’Europa attraverso incontri, viaggi, progetti comuni e una memoria viva.',
+					'Così nascono nuove prospettive per la nostra città e diventa evidente quanto contano dialogo e convivenza.',
+				],
+				badge: '★ Il nostro viaggio studio è riconosciuto come congedo formativo in Turingia.',
+				currentOffer: {
+					label: 'In evidenza',
+					title: 'Viaggi formativi',
+					details: 'Abbiamo ospitato viaggi formativi a Castelnovo ne’ Monti e valuteremo nuove partenze appena possibile.',
+					button: 'Contattaci',
+				},
+			buttons: {
+				primary: 'Partecipa',
+				secondary: 'I nostri progetti',
+			},
+			flyerLabel: 'Flyer informativo',
+			flyerDescription: 'Tutte le informazioni in PDF.',
+			flyerDownload: 'Scarica il flyer (PDF)',
+			},
+		verein: {
+			title: 'Chi siamo',
+			intro:
+				'L’Associazione Internazionale Kahla e.V. è nata nel 2019 per rafforzare la collaborazione tra Kahla e varie regioni europee. Operiamo volontariamente e in modo indipendente.',
+			body:
+				'Facciamo nascere incontri tra persone, associazioni, scuole e città partner in Italia, Francia, Belgio e oltre.',
+			reasonTitle: 'Perché lo facciamo',
+			reason:
+				'Gli incontri diretti creano fiducia e collegano passato e futuro rafforzando la comunità.',
+			closing: 'Rimaniamo curiosi e aperti al mondo.',
+			values: [
+				{ icon: 'fa-solid fa-handshake-simple', label: 'Incontri' },
+				{ icon: 'fa-solid fa-heart', label: 'Responsabilità' },
+				{ icon: 'fa-solid fa-earth-europe', label: 'Europa locale' },
+			],
+		},
+		partner: {
+			title: 'Città partner e relazioni',
+			intro: 'Molti rapporti crescono da decenni, specialmente con Castelnovo ne’Monti.',
+			story:
+				'La storia comune è impegnativa: durante la guerra persone italiane furono deportate a Kahla. Oggi ne nascono amicizie e progetti.',
+			cards: [
+				{ title: 'Rafforzare la comunità', text: 'Accompagniamo delegazioni e creiamo fiducia.' },
+				{ title: 'Ricordare e capire', text: 'La memoria condivisa ci unisce.' },
+				{ title: 'Vivere lo scambio', text: 'Laboratori, incontri e viaggi in Europa.' },
+			],
+			activitiesTitle: 'Attività nelle regioni partner',
+			activities: [
+				'Partecipazione al Festa della Liberazione',
+				'Laboratori e scambi giovanili',
+				'Mostre e programmi culturali',
+				'Ospitalità di delegazioni da Castelnovo, Belgio, Francia',
+				'Viaggi di studio congiunti',
+				'Progetti di memoria',
+			],
+		},
+		memory: {
+			title: 'Memoria e GFW Walpersberg',
+			intro:
+				'Ricordare significa assumersi responsabilità. Con il GFW Walpersberg raccontiamo la storia del complesso REIMAHG.',
+			body:
+				'Sosteniamo commemorazioni, scuole e ospiti internazionali.',
+			closing: 'La memoria ci collega ancora oggi.',
+		},
+		projects: {
+			title: 'Progetti e azioni a Kahla',
+			intro:
+				'Caffè linguistici, serate culturali, laboratori creativi e iniziative familiari – e in passato abbiamo organizzato viaggi formativi a Castelnovo ne’ Monti; nuovi viaggi saranno valutati appena possibile.',
+			goalsTitle: 'Obiettivi',
+			goals: ['Unire le persone', 'Scoprire il nuovo', 'Rafforzare il vicinato', 'Valorizzare la diversità'],
+			examplesTitle: 'Esempi',
+			examples: ['Serata internazionale', 'Laboratori partecipativi', 'Caffè linguistico', 'Progetti scolastici', 'Escursioni condivise'],
+			cards: [
+				{ icon: 'fa-solid fa-book-open', title: 'Caffè linguistici', text: 'Praticare lingue e conoscersi.' },
+				{ icon: 'fa-solid fa-screwdriver-wrench', title: 'Laboratori', text: 'Format creativi per scuole e famiglie.' },
+				{ icon: 'fa-solid fa-globe-europe', title: 'Serate culturali', text: 'Cibo, musica e racconti dall’Europa.' },
+			],
+		},
+		join: {
+			title: 'Partecipa – ti aspettiamo!',
+			intro:
+				'L’associazione vive di idee, tempo e curiosità. L’iscrizione è semplice.',
+			reasonsTitle: 'Perché partecipare?',
+			reasons: ['Sostieni gli incontri internazionali', 'Rafforzi la comunità di Kahla', 'Aiuti i giovani', 'Promuovi apertura e diversità'],
+			button: 'Apri modulo di iscrizione',
+			altOption: 'Voglio ricevere informazioni',
+			modal: {
+				title: 'Diventare socio e contattarci',
+				intro: 'Ci fa piacere conoscere persone che vogliono impegnarsi in modo continuativo. La quota annua è di 18 €.',
+				membershipNote: "La quota associativa dell'Internationaler Verein Kahla e. V. è di 18 € all'anno.",
+				fields: {
+					name: 'Nome',
+					email: 'Email',
+					phone: 'Telefono',
+					message: 'In che modo vorresti collaborare?',
+				},
+				placeholders: {
+					name: 'Nome e cognome',
+					email: 'tu@example.com',
+					phone: '+49 ...',
+					message: 'Descrivi brevemente come vorresti aiutare',
+				},
+				checkboxes: {
+					member: 'Sì, desidero diventare socio e accetto la quota annuale di 18 €.',
+					privacy: "Ho letto l'informativa privacy e acconsento al trattamento dei miei dati.",
+				},
+				submit: 'Invia richiesta di adesione',
+				cancel: 'Annulla',
+			},
+		},
+		contact: {
+			title: 'Contattaci',
+			intro: 'Per domande o interesse a collaborare siamo qui.',
+			details: [
+				{ label: 'Email', value: 'info@kahla-international.de' },
+				{ label: 'Indirizzo', value: 'Oberbachweg 19a, 07768 Kahla' },
+				{ label: 'Instagram', value: '@ivk_kahla' },
+			],
+			form: {
+				nameLabel: 'Nome',
+				emailLabel: 'Email',
+				messageLabel: 'Messaggio',
+				button: 'Invia messaggio',
+				placeholders: {
+					name: 'Il tuo nome',
+					email: 'tu@example.com',
+					message: 'Come vuoi contribuire?',
+				},
+			},
+		},
+		forms: {
+			status: {
+				sending: 'Stiamo inviando il tuo messaggio ...',
+				success: 'Grazie! Ti contatteremo a breve.',
+				error: 'Si è verificato un errore durante l’invio.',
+			},
+		},
+		footer: {
+			social: {
+				instagram: 'Instagram',
+				facebook: 'Facebook',
+			},
+		},
+	},
+};
+
+const siteUrl = 'https://www.kahla-international.de/';
+const shareImage = '/Fotos/Pietra_bismantova_cusna.jpg';
+const absoluteShareImage = new URL(shareImage, siteUrl).href;
+const seoDescription =
+	'Der Internationale Verein Kahla e.V. stärkt Kahla durch Städtepartnerschaften mit Castelnovo ne’Monti, Erinnerungskultur und Bildungsfahrten nach Italien.';
+const seoKeywords = [
+	'Kahla',
+	'Städtepartnerschaft',
+	'Bildungsfahrten',
+	'Castelnovo ne’Monti',
+	'Internationaler Verein Kahla',
+	'Erinnerungskultur',
+];
+const structuredData = {
+	'@context': 'https://schema.org',
+	'@type': 'Organization',
+	name: 'Internationaler Verein Kahla e.V.',
+	alternateName: 'IVK Kahla',
+	url: siteUrl,
+	logo: new URL('/logo.png', siteUrl).href,
+	description: seoDescription,
+	address: {
+		'@type': 'PostalAddress',
+		streetAddress: 'Oberbachweg 19a',
+		addressLocality: 'Kahla',
+		postalCode: '07768',
+		addressCountry: 'DE',
+	},
+	contactPoint: [
+		{
+			'@type': 'ContactPoint',
+			contactType: 'general',
+			email: 'info@kahla-international.de',
+			areaServed: 'Thüringen',
+			availableLanguage: ['German', 'English'],
+		},
+	],
+	sameAs: ['https://www.instagram.com/ivk_kahla/'],
+	areaServed: {
+		'@type': 'Place',
+		name: 'Kahla, Thüringen',
+	},
+};
+const seo = {
+	title: 'Internationaler Verein Kahla e.V. – Städtepartnerschaft & Bildungsfahrten',
+	description: seoDescription,
+	keywords: seoKeywords,
+	url: siteUrl,
+	image: shareImage,
+	imageAlt: 'Blick über Castelnovo ne’Monti und die Pietra di Bismantova',
+	structuredData,
+};
+
+const defaultLang = 'de';
+const locale = languages[defaultLang];
+const socialLinks = [
+	{ key: 'instagram', icon: 'fa-brands fa-instagram', href: 'https://www.instagram.com/ivk_kahla' },
+	{ key: 'facebook', icon: 'fa-brands fa-facebook-f', href: 'https://www.facebook.com/ivk.kahla' },
+];
+const navLinks = ['verein', 'projekte', 'kontakt'];
+const flyerAssets = {
+	preview: '/Flyer/Brosch%C3%BCre2.jpg',
+	pdf: '/Flyer/Broschuere_druck.pdf',
+};
+
+const activitySlider = [
+	{
+		year: '2023',
+		title: 'Tag der Befreiung in Castelnovo',
+		location: '25. April',
+		image: '/fotos_akt/2023_Tag_der_Befreiung_Castelnovo_2.jpeg',
+		description: 'Zwischen Piazza und Bergen feiern wir gemeinsam Erinnerung und Freundschaft.',
+	},
+	{
+		year: '2023',
+		title: 'Internationaler Abend in Hummelshain',
+		location: 'Stadtmuseum Kahla',
+		image: '/fotos_akt/2023_Internationaler_Abend_Hummelshain.jpg',
+		description: 'Lebendige Gespräche bei Musik, Wein und Spezialitäten der Partnerregionen.',
+	},
+	{
+		year: '2022',
+		title: 'Gemeinsam am Bismantova',
+		location: 'Emilia-Romagna',
+		image: '/fotos_akt/2022_gemeinsam_am_Bismantova_mit_dem_CAI_Castelnovo.jpeg',
+		description: 'Der Blick über die Berge erinnert daran, warum Austausch uns bewegt.',
+	},
+	{
+		year: '2019',
+		title: 'Schulklassen unterwegs am Walpersberg',
+		location: 'Kahla & Umgebung',
+		image: '/fotos_akt/2019_Führung_schulklasse_Castelnovo_und_Robecco_am_Walpersberg_3.jpeg',
+		description: 'Junge Menschen folgen den Spuren der Geschichte – gemeinsam mit Gästen aus Italien.',
+	},
+	{
+		year: '2017',
+		title: 'Words of Europe',
+		location: 'Castelnovo ne’Monti',
+		image: '/fotos_akt/2017_words-of-Europe_Programmabend_der_schulen2.jpeg',
+		description: 'Schüler:innen bringen Europa mit Theater und Musik auf die Bühne.',
+	},
+];
+
+const activityGallery = [
+	{ year: '2020', label: 'Befreiungsfeier in Castelnovo', image: '/fotos_akt/2020_Befreiungsfeier_in_Castelnovo_Felina.JPG' },
+	{ year: '2022', label: 'Stolperstein-Familie Zuccolino', image: '/fotos_akt/2022_Gedenkfeier_mit_Familie_Zuccolino.jpeg' },
+	{ year: '2016', label: 'Empfang im Stadtrat', image: '/fotos_akt/2016_Empfang_im_Stadtrat_Castelnovo.jpeg' },
+	{ year: '2018', label: 'Collegno – Stadtrundgang', image: '/fotos_akt/2018_Collegno_Stadtrundgang.jpeg' },
+	{ year: '2023', label: 'Ausflug ans Meer mit Castelnovo', image: '/fotos_akt/2023_Ausflug_mit_Castelnovo_ans_meer.jpg' },
+	{ year: '2014', label: 'Baumpflanzung Walpersberg', image: '/fotos_akt/2014_Gedenkfeier_Walpersberg_Baumpflanzung_Castelnovo.JPG' },
+];
+
+const landscapeBands = ['/fotos_akt/Landschaftbild_Castelnovo.jpeg', '/fotos_akt/Landschaftbild_Castelnovo_2.jpeg'];
+
+const mediaMentions = [
+	{
+		title: 'Gedenken und Austausch im Jagdschloss Hummelshain',
+		source: 'OTZ',
+		date: '12.04.2023',
+		image: '/fotos_akt/2023_Internationaler_Abend_Hummelshain_2.jpg',
+		alt: 'OTZ 2023 Bericht zum Begegnungsabend im Jagdschloss Hummelshain',
+		teaser:
+			'Der Internationale Verein Kahla lädt im Jagdschloss Hummelshain zum Begegnungsabend mit Ausstellung, Brassband BlechKlang und gemeinsamer Tafel, um die Reimahg-Gedenkfreunde zu vernetzen.',
+	},
+	{
+		title: 'Ein Baum für die Erinnerung',
+		source: 'Kahlaer Nachrichten',
+		date: '2014',
+		image: '/Medien/2014-Nr10_Kahlaer-Nachrichten_Schüler-aus_Castelnovo.jpg',
+		alt: 'Artikel Kahlaer Nachrichten 2014 – Schüler aus Castelnovo pflanzen Baum',
+		teaser:
+			'Schüler aus Castelnovo pflanzen gemeinsam mit Zeitzeuge Ermano Falcioni einen Baum am Walpersberg – begleitet von Überlebenden aus Warschau.',
+	},
+	{
+		title: 'Einladung nach Castelnovo: Jugend forscht gemeinsam',
+		source: 'OTZ',
+		date: '04.12.2015',
+		image: '/Medien/2015-12-04_OTZ_Schüler-aus-Castelnovo.jpg',
+		alt: 'OTZ 2015 Artikel zu Schülerreise nach Castelnovo',
+		teaser:
+			'Kahlaer Schüler reisen mit der Bürgermeisterin nach Italien, besuchen historische Orte wie das Lager Bozen und knüpfen Freundschaften mit italienischen Jugendlichen.',
+	},
+	{
+		title: 'Delegation zum Tag der Befreiung',
+		source: 'OTZ',
+		date: '23.04.2016',
+		image: '/Medien/2016-04-23_OTZ_Fahrt-nach-Castelnovo.jpg',
+		alt: 'OTZ 2016 Bericht zur Delegation am Tag der Befreiung',
+		teaser:
+			'Eine Kahlaer Delegation folgt der Einladung nach Castelnovo, um den italienischen Befreiungstag mitzubegehen und das gemeinsame Erinnern zu stärken.',
+	},
+	{
+		title: 'Gemeinsam gegen das Vergessen',
+		source: 'OTZ',
+		date: '30.08.2016',
+		image: '/Medien/2016-08-30_OTZ_Grenzüberschreitende-Erinnerung__Castenovo.jpg',
+		alt: 'OTZ 2016 Artikel zu grenzüberschreitender Erinnerung in Castelnovo',
+		teaser:
+			'Menschen aus Italien, Frankreich und Kahla setzen in Castelnovo ein sichtbares Zeichen für Verantwortung und die Aufarbeitung der Zwangsarbeiterschicksale.',
+	},
+	{
+		title: '„Eine sehr emotionale Veranstaltung“',
+		source: 'OTZ',
+		date: '17.01.2017',
+		image: '/Medien/2017-01-17_OTZ_Stolpersteine_in_Castelnovo.jpg',
+		alt: 'OTZ 2017 Artikel über Stolpersteine in Castelnovo',
+		teaser:
+			'Gunter Demnig verlegt fünf Stolpersteine in Castelnovo – mit dabei die Delegation aus Kahla, die den italienischen Opfern des REIMAHG-Werkes gedenkt.',
+	},
+];
 
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout
+	lang={defaultLang}
+	title={seo.title}
+	description={seo.description}
+	keywords={seo.keywords}
+	url={seo.url}
+	image={seo.image}
+	social={{ canonical: seo.url, imageAlt: seo.imageAlt }}
+	structuredData={seo.structuredData}
+>
+		<div slot="header" class="site-header mx-auto max-w-6xl px-6" data-site-header>
+			<div class="overflow-hidden rounded-b-3xl bg-white shadow-2xl shadow-[#1E2E5A]/15 ring-1 ring-[#C8BDAE]/70">
+				<div class="site-header__palette relative h-14 sm:h-16">
+					<div class="flex h-full -skew-y-3 origin-top-left">
+						<div class="flex-[1.2] bg-[#F2C500]"></div>
+						<div class="flex-[0.8] bg-[#B6A423]"></div>
+						<div class="flex-[1.4] bg-[#1E2E5A]"></div>
+						<div class="flex-[1.1] bg-[#243F8F]"></div>
+				</div>
+				<img alt="Internationaler Verein Kahla – Logo für dunklen Hintergrund" class="absolute bottom-1 right-3 h-9 drop-shadow-lg sm:bottom-2 sm:right-6 sm:h-11" src="/logo_auf_dunkel.png" />
+			</div>
+					<div class="site-header__body px-5 pb-5 pt-6 sm:px-8">
+						<div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+						<div class="site-header__brand flex items-center gap-4">
+							<img alt="Internationaler Verein Kahla Logo" class="h-12 w-auto" src="/logo.png" />
+							<div>
+								<p class="text-[0.7rem] uppercase tracking-[0.35em] text-[#B6A423]" data-i18n="header.tagline">
+									{locale.header.tagline}
+								</p>
+								<p class="text-2xl font-semibold text-[#1E2E5A]" data-i18n="header.title">
+									{locale.header.title}
+								</p>
+							</div>
+						</div>
+							<div class="site-header__actions flex flex-wrap items-center gap-2">
+								<button
+									aria-controls="primary-navigation"
+									aria-expanded="false"
+									class="site-header__compact-toggle border border-[#1E2E5A]/30 px-3 py-2 text-[#1E2E5A] lg:hidden"
+									data-mobile-toggle
+									type="button"
+								>
+									<i aria-hidden="true" class="fa-solid fa-bars text-lg"></i>
+									<span class="sr-only">Menü öffnen</span>
+								</button>
+								<div class="site-header__languages flex items-center gap-2">
+								{Object.keys(languages).map((lang) => (
+									<button class="lang-button" data-lang={lang} type="button">
+										{lang.toUpperCase()}
+									</button>
+							))}
+						</div>
+					<button class="button-primary hidden border border-transparent px-5 py-3 text-sm font-semibold uppercase tracking-[0.3em] sm:flex sm:items-center sm:gap-2" data-join-modal-open type="button">
+						<i aria-hidden="true" class="fa-solid fa-handshake-angle"></i>
+						<span data-i18n="header.cta">{locale.header.cta}</span>
+					</button>
+					</div>
+				</div>
+					<div class="site-header__nav mt-4 border-t border-[#C8BDAE]/70 pt-3">
+					<div class="site-header__menu-toggle mb-3 flex items-center justify-between gap-3 lg:hidden">
+						<p class="site-header__menu-label text-xs font-semibold uppercase tracking-[0.4em] text-[#1E2E5A]">Menü</p>
+						<button
+							aria-controls="primary-navigation"
+							aria-expanded="false"
+							class="border border-[#1E2E5A]/30 px-3 py-2 text-[#1E2E5A]"
+							data-mobile-toggle
+							type="button"
+						>
+							<i aria-hidden="true" class="fa-solid fa-bars text-lg"></i>
+							<span class="sr-only">Menü öffnen</span>
+						</button>
+					</div>
+						<nav class="hidden flex flex-col gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-[#1E2E5A] lg:flex lg:flex-row lg:items-center lg:gap-5" data-mobile-menu id="primary-navigation">
+							{navLinks.map((key) => (
+								<a class="nav-link flex items-center gap-2" data-nav-link data-section-target={key} href={`#${key}`}>
+									<i aria-hidden="true" class="fa-solid fa-diamond text-[#B6A423]"></i>
+									<span data-i18n={`header.nav.${key}`}>{locale.header.nav[key]}</span>
+								</a>
+							))}
+				<button class="button-primary border border-transparent px-4 py-3 text-xs font-semibold uppercase tracking-[0.4em] lg:hidden" data-join-modal-open type="button">
+					<i aria-hidden="true" class="fa-solid fa-handshake-angle"></i>
+					<span data-i18n="header.cta">{locale.header.cta}</span>
+				</button>
+					</nav>
+				</div>
+			</div>
+		</div>
+	</div>
+
+		<div slot="footer" class="mt-16 overflow-hidden rounded-3xl bg-white shadow-2xl shadow-[#1E2E5A]/10 ring-1 ring-[#C8BDAE]/70">
+			<div class="flex flex-col gap-6 px-8 py-10 sm:gap-8 sm:px-12 sm:py-12 lg:flex-row lg:items-center lg:justify-between">
+				<div class="space-y-4">
+					<div class="flex items-center gap-4">
+						<img alt="Internationaler Verein Kahla Logo" class="h-12 w-auto" src="/logo.png" />
+						<div>
+							<p class="text-[0.7rem] uppercase tracking-[0.35em] text-[#B6A423]" data-i18n="header.tagline">
+								{locale.header.tagline}
+							</p>
+							<p class="text-xl font-semibold text-[#1E2E5A]" data-i18n="header.title">
+								{locale.header.title}
+							</p>
+						</div>
+					</div>
+					<div class="text-sm text-[#1E2E5A]/80">
+						<p class="font-semibold uppercase tracking-[0.25em]" data-i18n="contact.title">
+							{locale.contact.title}
+						</p>
+						<p class="mt-2" data-i18n="contact.details.2.value">
+							{locale.contact.details[2].value}
+						</p>
+					</div>
+				</div>
+				<div class="w-full max-w-md space-y-3">
+					<p class="text-xs font-semibold uppercase tracking-[0.35em] text-[#1E2E5A]">Social Media</p>
+					<div class="flex flex-wrap gap-3">
+						{socialLinks.map(({ key, icon, href }) => (
+							<a
+								class="flex items-center gap-2 border border-[#1E2E5A] px-4 py-2 text-xs font-semibold uppercase tracking-[0.35em] text-[#1E2E5A] transition hover:bg-[#1E2E5A] hover:text-white"
+								href={href}
+								rel="noreferrer"
+								target="_blank"
+							>
+								<i aria-hidden="true" class={`${icon}`}></i>
+								<span data-i18n={`footer.social.${key}`}>{locale.footer?.social?.[key] || key}</span>
+							</a>
+						))}
+					</div>
+				</div>
+			</div>
+			<div class="border-t border-[#C8BDAE]/60 bg-[#fdfbf7] px-8 py-4 text-center sm:px-12">
+				<button
+					class="text-xs font-semibold uppercase tracking-[0.35em] text-[#1E2E5A] underline decoration-[#B6A423]/60 decoration-2 underline-offset-8 transition hover:text-[#B6A423]"
+					data-legal-modal-open
+					type="button"
+				>
+					Impressum & Datenschutzerklärung
+				</button>
+			</div>
+			<div class="flex h-8 w-full">
+				<div class="flex-[1.2] bg-[#F2C500]" style="border-bottom-left-radius: 1.5rem"></div>
+				<div class="flex-[0.8] bg-[#B6A423]"></div>
+				<div class="flex-[1.4] bg-[#1E2E5A]"></div>
+				<div class="flex-[1.1] bg-[#243F8F]" style="border-bottom-right-radius: 1.5rem"></div>
+			</div>
+		</div>
+
+		<section id="start" class="relative overflow-hidden rounded-3xl bg-white shadow-2xl shadow-[#1E2E5A]/10 ring-1 ring-[#C8BDAE]/60">
+		<div class="grid gap-0 md:grid-cols-2">
+			<div class="p-8 sm:p-12">
+				<p class="text-xs font-semibold uppercase tracking-[0.4em] text-[#B6A423]" data-i18n="hero.highlight">
+					{locale.hero.highlight}
+				</p>
+				{locale.hero.badge && (
+					<p class="mt-2 inline-flex items-center rounded-full bg-white/90 px-4 py-2 text-xs font-semibold text-[#1E2E5A] shadow-md" data-i18n="hero.badge">
+						{locale.hero.badge}
+					</p>
+				)}
+				<h1 class="mt-4 text-4xl font-semibold text-[#1E2E5A] sm:text-5xl" data-i18n="hero.title">
+					{locale.hero.title}
+				</h1>
+				<div class="mt-6 space-y-4 text-lg text-[#222222]/85">
+					{locale.hero.paragraphs.map((paragraph, index) => (
+						<p data-i18n={`hero.paragraphs.${index}`}>{paragraph}</p>
+					))}
+				</div>
+				<div class="mt-8 rounded-2xl border border-[#243F8F]/30 bg-[#f7f3ea] p-5 shadow-inner shadow-[#1E2E5A]/5">
+					<p class="text-xs font-semibold uppercase tracking-[0.4em] text-[#B6A423]" data-i18n="hero.currentOffer.label">
+						{locale.hero.currentOffer.label}
+					</p>
+					<h2 class="mt-2 text-2xl font-semibold text-[#1E2E5A]" data-i18n="hero.currentOffer.title">
+						{locale.hero.currentOffer.title}
+					</h2>
+					<p class="mt-1 text-sm text-[#222222]/80" data-i18n="hero.currentOffer.details">
+						{locale.hero.currentOffer.details}
+					</p>
+					<a class="button-outline mt-4 inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-[0.35em]" data-i18n="hero.currentOffer.button" href="#kontakt">
+						{locale.hero.currentOffer.button}
+						<i class="fa-solid fa-arrow-right"></i>
+					</a>
+				</div>
+				<div class="mt-8 flex flex-wrap gap-4">
+					<a class="button-primary inline-flex px-6 py-3 text-sm font-semibold uppercase tracking-[0.3em]" data-i18n="hero.buttons.primary" data-join-modal-open href="#mitmachen">
+						{locale.hero.buttons.primary}
+					</a>
+					<a class="button-outline px-6 py-3 text-sm font-semibold uppercase tracking-[0.3em]" data-i18n="hero.buttons.secondary" href="#projekte">
+						{locale.hero.buttons.secondary}
+					</a>
+				</div>
+				<div class="mt-8 flex flex-col gap-4 rounded-2xl border border-[#243F8F]/20 bg-[#fdfbf7] p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+					<div class="flex items-center gap-4">
+						<img
+							alt={`${locale.hero.flyerLabel} – ${locale.hero.flyerDescription}`}
+							class="h-24 w-20 rounded-xl border border-white/60 object-cover shadow-lg shadow-[#1E2E5A]/15"
+							loading="lazy"
+							src={flyerAssets.preview}
+						/>
+						<div>
+							<p class="text-xs font-semibold uppercase tracking-[0.35em] text-[#B6A423]" data-i18n="hero.flyerLabel">
+								{locale.hero.flyerLabel}
+							</p>
+							<p class="text-sm text-[#1E2E5A]" data-i18n="hero.flyerDescription">
+								{locale.hero.flyerDescription}
+							</p>
+						</div>
+					</div>
+					<a
+						class="button-outline inline-flex items-center justify-center gap-2 px-4 py-3 text-xs font-semibold uppercase tracking-[0.35em]"
+						data-i18n="hero.flyerDownload"
+						href={flyerAssets.pdf}
+						target="_blank"
+						rel="noopener noreferrer"
+						download
+					>
+						{locale.hero.flyerDownload}
+						<i class="fa-solid fa-file-arrow-down"></i>
+					</a>
+				</div>
+			</div>
+			<div class="relative min-h-[320px] overflow-hidden">
+				<img alt="Blick auf Kahla" class="hero-pan hero-slide absolute inset-0 h-full w-full object-cover object-center" src="/Fotos/IMG_1595.jpeg" />
+				<img alt="Panorama des Bismantova-Berges in Italien" class="hero-pan hero-slide-alt absolute inset-0 h-full w-full object-cover object-center" src="/Fotos/Pietra_bismantova_cusna.jpg" />
+				<div class="absolute inset-0 bg-gradient-to-tr from-[#1E2E5A]/80 via-[#243F8F]/40 to-transparent"></div>
+				<div class="absolute bottom-4 left-4 flex items-center gap-2 bg-white/90 px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.4em] text-[#1E2E5A]">
+					<span>Europa in Kahla</span>
+				</div>
+				<div class="absolute -bottom-8 right-6 hidden h-24 w-28 bg-[#F2C500] shadow-xl shadow-[#1E2E5A]/30 md:block" style="transform: rotate(-6deg)"></div>
+			</div>
+		</div>
+		<div class="flex h-3 w-full">
+			<div class="flex-[1.2] bg-[#F2C500]"></div>
+			<div class="flex-[0.8] bg-[#B6A423]"></div>
+			<div class="flex-[1.4] bg-[#1E2E5A]"></div>
+			<div class="flex-[1.1] bg-[#243F8F]"></div>
+		</div>
+	</section>
+
+	<div aria-hidden="true" class="section-divider">
+		<span class="section-divider__bar"></span>
+		<span class="section-divider__bar"></span>
+		<span class="section-divider__bar"></span>
+		<span class="section-divider__bar"></span>
+	</div>
+
+	<section id="verein" class="relative overflow-hidden rounded-3xl bg-white p-8 shadow-xl shadow-[#1E2E5A]/10 ring-1 ring-[#C8BDAE]/70 sm:p-12">
+		<div class="grid gap-10 lg:grid-cols-[1.4fr_0.6fr]">
+			<div class="space-y-6">
+				<h2 class="text-xs font-semibold uppercase tracking-[0.4em] text-[#B6A423]" data-i18n="header.nav.verein">
+					{locale.header.nav.verein}
+				</h2>
+				<h3 class="text-4xl font-semibold text-[#1E2E5A]" data-i18n="verein.title">
+					{locale.verein.title}
+				</h3>
+				<p class="text-lg text-[#222222]/85" data-i18n="verein.intro">
+					{locale.verein.intro}
+				</p>
+				<p class="text-lg text-[#222222]/85" data-i18n="verein.body">
+					{locale.verein.body}
+				</p>
+			</div>
+			<div class="space-y-5 rounded-3xl bg-[#fdfbf7] p-6 shadow-inner shadow-[#1E2E5A]/10">
+				<p class="text-xs font-semibold uppercase tracking-[0.4em] text-[#243F8F]">Fokus</p>
+				<ul class="space-y-4">
+					{locale.verein.values.map(({ icon, label }, index) => (
+						<li class="flex items-center gap-3" data-i18n-verein-value={index}>
+							<i aria-hidden="true" class={`${icon} text-[#B6A423]`}></i>
+							<span class="font-semibold text-[#1E2E5A]" data-i18n={`verein.values.${index}.label`}>
+								{label}
+							</span>
+						</li>
+					))}
+				</ul>
+				<div class="rounded-2xl border border-dashed border-[#B6A423]/60 p-4 text-sm text-[#1E2E5A]/80">
+					<p>Alle Aktivitäten entstehen ehrenamtlich – wir freuen uns über jede Unterstützung.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<div aria-hidden="true" class="section-divider">
+		<span class="section-divider__bar"></span>
+		<span class="section-divider__bar"></span>
+		<span class="section-divider__bar"></span>
+		<span class="section-divider__bar"></span>
+	</div>
+
+	<section id="partner" class="partner-section relative overflow-hidden rounded-3xl bg-[#1E2E5A] p-8 text-white shadow-2xl shadow-[#1E2E5A]/30 ring-1 ring-[#1E2E5A]/30 sm:p-12">
+		<span class="absolute right-8 top-8 inline-flex items-center gap-2 rounded-full bg-[#F2C500] px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.35em] text-[#1E2E5A]">
+			<i class="fa-solid fa-location-dot"></i>
+			Europa
+		</span>
+		<div class="relative space-y-6 text-white">
+			<p class="text-xs font-semibold uppercase tracking-[0.4em] text-[#F2C500]" data-i18n="header.nav.partner">
+				{locale.header.nav.partner}
+			</p>
+			<h3 class="text-3xl font-semibold text-white" data-i18n="partner.title">
+				{locale.partner.title}
+			</h3>
+			<div class="space-y-4 text-base/relaxed text-white/90">
+				<p data-i18n="partner.intro">{locale.partner.intro}</p>
+				<p data-i18n="partner.story">{locale.partner.story}</p>
+			</div>
+			<div class="mt-8 grid gap-6 md:grid-cols-3">
+				{locale.partner.cards.map(({ title, text }, index) => (
+					<article class="partner-card relative flex flex-col gap-3 rounded-2xl border p-5 shadow-lg shadow-black/20">
+						<span class="text-xs font-semibold uppercase tracking-[0.35em] text-[#F2C500]">#{String(index + 1).padStart(2, '0')}</span>
+						<h4 class="text-2xl font-semibold text-white" data-i18n={`partner.cards.${index}.title`}>
+							{title}
+						</h4>
+						<p class="text-base text-white/85" data-i18n={`partner.cards.${index}.text`}>
+							{text}
+						</p>
+						<span class="absolute -right-4 -top-4 block rounded-full bg-[#F2C500] px-2 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-[#1E2E5A]">
+							Partner
+						</span>
+					</article>
+				))}
+			</div>
+			<div class="mt-10 rounded-2xl bg-white/10 p-6">
+				<p class="text-xs font-semibold uppercase tracking-[0.35em] text-[#F2C500]" data-i18n="partner.activitiesTitle">
+					{locale.partner.activitiesTitle}
+				</p>
+				<ul class="mt-4 grid gap-3 text-sm text-white/85 lg:grid-cols-2">
+					{locale.partner.activities.map((item, index) => (
+						<li class="flex items-start gap-3" data-i18n-partner-activity={index}>
+							<i class="fa-solid fa-asterisk text-[#F2C500]"></i>
+							<span data-i18n={`partner.activities.${index}`}>{item}</span>
+						</li>
+					))}
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<div aria-hidden="true" class="section-divider">
+		<span class="section-divider__bar"></span>
+		<span class="section-divider__bar"></span>
+		<span class="section-divider__bar"></span>
+		<span class="section-divider__bar"></span>
+	</div>
+
+	<section id="impressionen" class="rounded-3xl bg-white p-8 shadow-xl shadow-[#1E2E5A]/10 ring-1 ring-[#C8BDAE]/70 sm:p-12">
+		<div class="space-y-8">
+			<div class="space-y-4">
+				<p class="text-sm font-semibold uppercase tracking-[0.2em] text-[#B6A423]">Bilder, die Geschichten erzählen</p>
+				<div class="flex flex-wrap gap-4">
+					<h2 class="text-3xl font-bold text-[#1E2E5A] sm:text-4xl">Aktuelle Impressionen</h2>
+					<p class="text-lg text-[#4A4A4A] sm:max-w-3xl">
+						Die Impressionen zeigen, wie lebendig unsere Erinnerungsarbeit und Begegnungen vor Ort sind – einfach durchscrollen und sich inspirieren lassen.
+					</p>
+				</div>
+			</div>
+			<div class="landscape-bands">
+				{landscapeBands.map((src) => (
+					<div class="landscape-bands__item" style={{ backgroundImage: `url(${src})` }} aria-hidden="true"></div>
+				))}
+			</div>
+			<div class="activity-slider">
+				<div class="activity-slider__track">
+					{[...activitySlider, ...activitySlider].map((item, index) => (
+						<article class="activity-slider__item" data-repeat={index >= activitySlider.length} key={`${item.title}-${index}`}>
+							<div class="activity-slider__image" style={{ backgroundImage: `url(${item.image})` }}>
+								<span class="activity-slider__badge">{item.year}</span>
+							</div>
+							<div class="activity-slider__body">
+								<p class="text-xs uppercase tracking-[0.3em] text-[#B6A423]">{item.location}</p>
+								<h3 class="text-xl font-semibold text-[#1E2E5A]">{item.title}</h3>
+								<p class="text-sm text-[#4A4A4A]">{item.description}</p>
+							</div>
+						</article>
+					))}
+				</div>
+			</div>
+			<div class="activity-gallery">
+				{activityGallery.map((entry) => (
+					<figure class="activity-gallery__item">
+						<img src={entry.image} alt={`${entry.label} ${entry.year}`} loading="lazy" decoding="async" />
+						<figcaption>
+							<span>{entry.year}</span>
+							<strong>{entry.label}</strong>
+						</figcaption>
+					</figure>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<div aria-hidden="true" class="section-divider">
+		<span class="section-divider__bar"></span>
+		<span class="section-divider__bar"></span>
+		<span class="section-divider__bar"></span>
+		<span class="section-divider__bar"></span>
+	</div>
+
+	<section id="erinnerung" class="rounded-3xl bg-white p-8 shadow-xl shadow-[#1E2E5A]/10 ring-1 ring-[#C8BDAE]/70 sm:p-12">
+		<div class="grid gap-8 lg:grid-cols-2">
+			<div class="space-y-5">
+				<p class="text-xs font-semibold uppercase tracking-[0.4em] text-[#B6A423]" data-i18n="header.nav.erinnerung">
+					{locale.header.nav.erinnerung}
+				</p>
+				<h3 class="text-3xl font-semibold text-[#1E2E5A]" data-i18n="memory.title">
+					{locale.memory.title}
+				</h3>
+				<p class="text-base text-[#222222]/85" data-i18n="memory.intro">
+					{locale.memory.intro}
+				</p>
+				<p class="text-base text-[#222222]/85" data-i18n="memory.body">
+					{locale.memory.body}
+				</p>
+			<p class="text-base text-[#1E2E5A]" data-i18n="memory.closing">
+				{locale.memory.closing}
+			</p>
+		</div>
+		<div class="space-y-4">
+			<div class="grid gap-4 sm:grid-cols-2">
+				<img alt="Gedenkveranstaltung" class="h-48 w-full rounded-2xl object-cover" src="/Fotos/IMG_1595.jpeg" />
+				<img alt="Walpersberg" class="h-48 w-full rounded-2xl object-cover" src="/Fotos/Pietra_bismantova_cusna.jpg" />
+			</div>
+			<div class="rounded-2xl bg-[#fdfbf7] p-5 text-sm text-[#1E2E5A]">
+				<p>
+					Wir arbeiten eng mit Schulen, Partnervereinen und Angehörigen zusammen, damit Erinnerung lebendig bleibt.
+				</p>
+			</div>
+			<div class="rounded-2xl border border-[#C8BDAE]/70 bg-white p-5 text-center shadow-lg shadow-[#1E2E5A]/10">
+				<img alt="Logo des Geschichts- und Forschungsvereins Walpersberg" class="mx-auto h-24 w-auto object-contain" src="/GFW%20Logo%20komplett.png" />
+				<p class="mt-3 text-sm font-semibold text-[#1E2E5A]">Geschichts- und Forschungsverein Walpersberg e. V.</p>
+				<p class="text-xs uppercase tracking-[0.3em] text-[#B6A423]">Partner der Erinnerung</p>
+				<a class="button-outline mt-4 inline-flex w-full justify-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-[0.35em]" href="https://www.walpersberg.com" rel="noreferrer" target="_blank">
+					Website besuchen
+					<i class="fa-solid fa-arrow-up-right-from-square"></i>
+				</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+	<div aria-hidden="true" class="section-divider">
+		<span class="section-divider__bar"></span>
+		<span class="section-divider__bar"></span>
+		<span class="section-divider__bar"></span>
+		<span class="section-divider__bar"></span>
+	</div>
+
+	<section id="projekte" class="rounded-3xl bg-white p-8 shadow-xl shadow-[#1E2E5A]/10 ring-1 ring-[#C8BDAE]/70 sm:p-12">
+		<div class="space-y-6">
+			<p class="text-xs font-semibold uppercase tracking-[0.4em] text-[#B6A423]" data-i18n="header.nav.projekte">
+				{locale.header.nav.projekte}
+			</p>
+			<h3 class="text-3xl font-semibold text-[#1E2E5A]" data-i18n="projects.title">
+				{locale.projects.title}
+			</h3>
+			<p class="text-base text-[#222222]/85" data-i18n="projects.intro">
+				{locale.projects.intro}
+			</p>
+			<div class="grid gap-6 md:grid-cols-3">
+				{locale.projects.cards.map(({ icon, title, text }, index) => (
+					<article class="rounded-2xl border border-[#1E2E5A]/10 bg-white p-5 shadow-lg shadow-[#1E2E5A]/10">
+						<i aria-hidden="true" class={`${icon} text-2xl text-[#243F8F]`}></i>
+						<h4 class="mt-4 text-xl font-semibold text-[#1E2E5A]" data-i18n={`projects.cards.${index}.title`}>
+							{title}
+						</h4>
+						<p class="mt-2 text-sm text-[#222222]/80" data-i18n={`projects.cards.${index}.text`}>
+							{text}
+						</p>
+					</article>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<div aria-hidden="true" class="section-divider">
+		<span class="section-divider__bar"></span>
+		<span class="section-divider__bar"></span>
+		<span class="section-divider__bar"></span>
+		<span class="section-divider__bar"></span>
+	</div>
+
+	<section id="mitmachen" class="rounded-3xl bg-[#F2C500] p-8 text-[#1E2E5A] shadow-xl shadow-[#1E2E5A]/15 sm:p-12">
+		<div class="grid gap-8 lg:grid-cols-[1fr_0.8fr]">
+			<div class="space-y-5">
+				<p class="text-xs font-semibold uppercase tracking-[0.4em]" data-i18n="header.nav.mitmachen">
+					{locale.header.nav.mitmachen}
+				</p>
+				<h3 class="text-3xl font-semibold" data-i18n="join.title">
+					{locale.join.title}
+				</h3>
+				<p class="text-base" data-i18n="join.intro">
+					{locale.join.intro}
+				</p>
+			</div>
+			<div class="rounded-2xl bg-white/90 p-6 text-[#1E2E5A] shadow-lg shadow-[#1E2E5A]/20">
+				<p class="text-xs font-semibold uppercase tracking-[0.35em]" data-i18n="join.reasonsTitle">
+					{locale.join.reasonsTitle}
+				</p>
+				<ul class="mt-4 space-y-2 text-sm">
+					{locale.join.reasons.map((reason, index) => (
+						<li class="flex items-start gap-2" data-i18n-join-reason={index}>
+							<i class="fa-solid fa-check text-[#B6A423]"></i>
+							<span data-i18n={`join.reasons.${index}`}>{reason}</span>
+						</li>
+					))}
+				</ul>
+			<button class="button-outline mt-6 w-full px-4 py-3 text-xs font-semibold uppercase tracking-[0.35em]" data-i18n="join.button" data-join-modal-open type="button">
+				{locale.join.button}
+			</button>
+			<div class="mt-4 text-xs uppercase tracking-[0.3em] text-[#1E2E5A]/70" data-i18n="join.altOption">
+				{locale.join.altOption}
+			</div>
+			<form class="mt-3 space-y-2" data-form-mailer="newsletter">
+				<label class="sr-only" for="newsletter-email">E-Mail</label>
+				<input
+					class="w-full border border-[#1E2E5A]/40 px-3 py-2 text-sm"
+					id="newsletter-email"
+					name="email"
+					placeholder="E-Mail"
+					required
+					type="email"
+				/>
+				<p class="form-status" data-form-status role="status"></p>
+				<button class="button-outline w-full bg-transparent px-3 py-2 text-xs font-semibold uppercase tracking-[0.3em]" type="submit">
+					Newsletter
+				</button>
+			</form>
+			</div>
+		</div>
+	</section>
+	<section id="kontakt" class="rounded-3xl bg-white p-8 shadow-xl shadow-[#1E2E5A]/10 ring-1 ring-[#C8BDAE]/70 sm:p-12">
+		<div class="grid gap-8 lg:grid-cols-[1fr_0.8fr]">
+			<div class="space-y-5">
+				<p class="text-xs font-semibold uppercase tracking-[0.4em] text-[#B6A423]" data-i18n="header.nav.kontakt">
+					{locale.header.nav.kontakt}
+				</p>
+				<h3 class="text-3xl font-semibold text-[#1E2E5A]" data-i18n="contact.title">
+					{locale.contact.title}
+				</h3>
+				<p class="text-base text-[#222222]/85" data-i18n="contact.intro">
+					{locale.contact.intro}
+				</p>
+				<ul class="space-y-2 text-sm text-[#1E2E5A]">
+					{locale.contact.details.map(({ label, value }, index) => (
+						<li class="flex flex-col" data-i18n-contact-detail={index}>
+							<span class="text-xs uppercase tracking-[0.35em] text-[#243F8F]" data-i18n={`contact.details.${index}.label`}>
+								{label}
+							</span>
+							<span data-i18n={`contact.details.${index}.value`}>{value}</span>
+						</li>
+					))}
+				</ul>
+			</div>
+			<form class="space-y-4 bg-[#fdfbf7] p-6 shadow-inner shadow-[#1E2E5A]/5" data-form-mailer="contact">
+				<label class="block text-sm text-[#1E2E5A]">
+					<span class="mb-1 block text-xs uppercase tracking-[0.35em]" data-i18n="contact.form.nameLabel">
+						{locale.contact.form.nameLabel}
+					</span>
+					<input
+						class="w-full border border-[#C8BDAE] bg-white px-4 py-3 text-sm text-[#1E2E5A] focus:outline-[#243F8F]"
+						data-i18n-placeholder="contact.form.placeholders.name"
+						name="name"
+						placeholder={locale.contact.form.placeholders.name}
+						required
+						type="text"
+					/>
+				</label>
+				<label class="block text-sm text-[#1E2E5A]">
+					<span class="mb-1 block text-xs uppercase tracking-[0.35em]" data-i18n="contact.form.emailLabel">
+						{locale.contact.form.emailLabel}
+					</span>
+					<input
+						class="w-full border border-[#C8BDAE] bg-white px-4 py-3 text-sm text-[#1E2E5A] focus:outline-[#243F8F]"
+						data-i18n-placeholder="contact.form.placeholders.email"
+						name="email"
+						placeholder={locale.contact.form.placeholders.email}
+						required
+						type="email"
+					/>
+				</label>
+				<label class="block text-sm text-[#1E2E5A]">
+					<span class="mb-1 block text-xs uppercase tracking-[0.35em]" data-i18n="contact.form.messageLabel">
+						{locale.contact.form.messageLabel}
+					</span>
+					<textarea
+						class="min-h-[140px] w-full border border-[#C8BDAE] bg-white px-4 py-3 text-sm text-[#1E2E5A] focus:outline-[#243F8F]"
+						data-i18n-placeholder="contact.form.placeholders.message"
+						name="message"
+						placeholder={locale.contact.form.placeholders.message}
+						required
+					></textarea>
+				</label>
+				<p class="form-status" data-form-status role="status"></p>
+				<button class="button-primary w-full border border-transparent px-6 py-3 text-sm font-semibold uppercase tracking-[0.35em]" data-i18n="contact.form.button" type="submit">
+					{locale.contact.form.button}
+				</button>
+			</form>
+		</div>
+	</section>
+
+	<div aria-hidden="true" class="section-divider">
+		<span class="section-divider__bar"></span>
+		<span class="section-divider__bar"></span>
+		<span class="section-divider__bar"></span>
+		<span class="section-divider__bar"></span>
+	</div>
+
+	<section id="presse" class="rounded-3xl bg-white p-8 shadow-xl shadow-[#1E2E5A]/15 ring-1 ring-[#C8BDAE]/70 sm:p-12">
+		<div class="flex flex-wrap items-center justify-between gap-4">
+			<div>
+				<p class="text-xs font-semibold uppercase tracking-[0.4em] text-[#B6A423]">Presse & Medienecho</p>
+				<h3 class="text-3xl font-semibold text-[#1E2E5A]">Unsere Arbeit in den Medien</h3>
+			</div>
+			<p class="max-w-xl text-sm text-[#4A4A4A]">
+				Ausgewählte Berichte dokumentieren, wie Erinnerungskultur, Jugendaustausch und internationale Begegnungen wahrgenommen werden – hier eine Auswahl der letzten Jahre.
+			</p>
+		</div>
+		<div class="media-grid mt-8">
+			{mediaMentions.map((item, index) => (
+				<article class="media-card" data-media-index={index}>
+					<div class="media-card__image">
+						<img alt={item.alt} decoding="async" loading="lazy" src={item.image} />
+					</div>
+					<div class="media-card__body">
+						<p class="media-card__meta">{item.source} · {item.date}</p>
+						<h4>{item.title}</h4>
+						<p>{item.teaser}</p>
+						<button class="button-outline media-card__button" data-media-alt={item.alt} data-media-open={index} data-media-src={item.image} type="button">
+							Originalartikel lesen
+							<i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+						</button>
+					</div>
+				</article>
+			))}
+		</div>
+	</section>
+
+	<div aria-hidden="true" class="media-lightbox" data-media-lightbox>
+		<div class="media-lightbox__content">
+			<button aria-label="Artikel schließen" class="media-lightbox__close" data-media-close type="button">
+				<i class="fa-solid fa-xmark"></i>
+			</button>
+			<img alt="Medienartikel" data-media-image src="" />
+		</div>
+	</div>
+
+	<div aria-hidden="true" class="modal-overlay legal-modal" data-legal-modal>
+		<div class="modal-overlay__backdrop" data-legal-modal-close></div>
+		<div
+			aria-labelledby="legal-modal-title"
+			aria-modal="true"
+			class="modal-overlay__panel"
+			role="dialog"
+			tabindex="-1"
+		>
+			<div class="flex items-start justify-between gap-4">
+				<div>
+					<p class="text-xs font-semibold uppercase tracking-[0.35em] text-[#B6A423]">Rechtliches</p>
+					<h4 class="mt-2 text-3xl font-semibold" id="legal-modal-title">Impressum & Datenschutzerklärung</h4>
+				</div>
+				<button aria-label="Modal schließen" class="text-2xl text-[#1E2E5A]" data-legal-modal-close type="button">
+					<i class="fa-solid fa-xmark"></i>
+				</button>
+			</div>
+			<div class="mt-8 space-y-6 text-sm leading-relaxed text-[#1E2E5A]/90">
+				<section class="rounded-2xl border border-[#C8BDAE]/70 bg-[#FDFBF7] p-5 shadow-sm shadow-[#1E2E5A]/5">
+					<h5 class="text-xs font-semibold uppercase tracking-[0.35em] text-[#B6A423]">Impressum</h5>
+					<p class="mt-3 font-semibold text-[#1E2E5A]">Internationaler Verein Kahla e. V.</p>
+					<p>Oberbachweg 19a<br />07768 Kahla<br />Deutschland</p>
+					<p class="mt-3 text-sm">Vereinsregister: VR 210948, Amtsgericht Stadtroda</p>
+					<p>Vertretungsberechtigt: gemäß Satzung und Registerauszug jeweils zwei Vorstandsmitglieder gemeinsam.</p>
+					<div class="mt-4">
+						<p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#243F8F]">Vorstand</p>
+						<ul class="mt-2 list-disc space-y-1 pl-5">
+							<li>Claudia Nissen-Roth (Vorsitzende)</li>
+							<li>Marcel Roth (Schatzmeister)</li>
+						</ul>
+					</div>
+					<p class="mt-4">
+						E-Mail:
+						<a class="font-semibold text-[#1E2E5A]" href="mailto:info@kahla-international.de">info@kahla-international.de</a>
+					</p>
+					<p class="mt-2 text-sm">
+						Der Internationaler Verein Kahla e. V. ist ein eingetragener, gemeinnütziger Verein. Satzung vom 07.03.2019, zuletzt geändert am 15.11.2020.
+					</p>
+				</section>
+				<div class="h-px w-full bg-gradient-to-r from-transparent via-[#C8BDAE] to-transparent"></div>
+				<section class="space-y-3 rounded-2xl border border-[#C8BDAE]/60 bg-white/80 p-5 shadow-inner shadow-[#1E2E5A]/5">
+					<h5 class="text-xs font-semibold uppercase tracking-[0.35em] text-[#B6A423]">Haftungsausschluss</h5>
+					<p>
+						Die Inhalte dieser Webseite wurden mit größtmöglicher Sorgfalt erstellt. Der Verein übernimmt keine Gewähr für die Richtigkeit, Vollständigkeit oder Aktualität der bereitgestellten Inhalte. Für externe Links übernehmen wir keine Haftung; für deren Inhalte sind ausschließlich die jeweiligen Betreiber verantwortlich.
+					</p>
+				</section>
+				<section class="space-y-3 rounded-2xl border border-[#C8BDAE]/60 bg-white/80 p-5 shadow-inner shadow-[#1E2E5A]/5">
+					<h5 class="text-xs font-semibold uppercase tracking-[0.35em] text-[#B6A423]">Urheberrecht</h5>
+					<p>Texte, Bilder und Grafiken auf dieser Webseite unterliegen dem Urheberrecht. Eine Verwendung außerhalb der engen Grenzen des Urheberrechts ist nur mit Zustimmung des Vereins bzw. der jeweiligen Rechteinhaber gestattet.</p>
+				</section>
+				<section class="rounded-2xl border border-[#C8BDAE]/70 bg-[#FDFBF7] p-5 shadow-sm shadow-[#1E2E5A]/5">
+					<h5 class="text-xs font-semibold uppercase tracking-[0.35em] text-[#B6A423]">Datenschutzerklärung</h5>
+					<ol class="mt-4 space-y-4">
+						<li>
+							<p class="font-semibold text-[#1E2E5A]">1. Verantwortlicher</p>
+							<p>
+								Internationaler Verein Kahla e. V.<br />Oberbachweg 19a<br />07768 Kahla<br />E-Mail:
+								<a class="font-semibold text-[#1E2E5A]" href="mailto:info@kahla-international.de">info@kahla-international.de</a>
+							</p>
+						</li>
+						<li>
+							<p class="font-semibold text-[#1E2E5A]">2. Allgemeine Hinweise zur Datenverarbeitung</p>
+							<p>
+								Diese Webseite kann grundsätzlich genutzt werden, ohne personenbezogene Daten anzugeben. Es werden keine Cookies gesetzt und keine Tracking-Tools verwendet. Serverseitig können technisch notwendige Daten verarbeitet werden (z. B. IP-Adresse, Zeitpunkt des Seitenaufrufs), um den Betrieb der Webseite sicherzustellen. Diese Daten werden nicht dauerhaft gespeichert und nicht ausgewertet.
+							</p>
+						</li>
+						<li>
+							<p class="font-semibold text-[#1E2E5A]">3. E-Mail-Kontakt</p>
+							<p>
+								Wenn Sie uns per E-Mail kontaktieren, werden die von Ihnen freiwillig übermittelten Daten (z. B. Name, Adresse, Anliegen) ausschließlich zur Bearbeitung Ihrer Anfrage verarbeitet. Eine Weitergabe an Dritte erfolgt nicht.
+							</p>
+						</li>
+						<li>
+							<p class="font-semibold text-[#1E2E5A]">4. Verwendung von Google Fonts</p>
+							<p>
+								Zur einheitlichen Darstellung verwendet diese Webseite Google Fonts. Google Fonts werden lokal gehostet bzw. ohne aktive Verbindung zu Google-Servern eingebunden. Damit findet keine Übertragung personenbezogener Daten an Google statt.
+							</p>
+						</li>
+						<li>
+							<p class="font-semibold text-[#1E2E5A]">5. Ihre Rechte</p>
+							<p>
+								Sie haben jederzeit das Recht auf Auskunft über die gespeicherten personenbezogenen Daten, Berichtigung unrichtiger Daten, Löschung und Einschränkung der Verarbeitung, Widerspruch gegen die Verarbeitung sowie Datenübertragbarkeit (soweit anwendbar). Anfragen richten Sie bitte an die oben genannte E-Mail-Adresse.
+							</p>
+						</li>
+						<li>
+							<p class="font-semibold text-[#1E2E5A]">6. Gemeinnützigkeit und Satzungshinweise</p>
+							<p>Der Verein verfolgt ausschließlich gemeinnützige Zwecke gemäß § 52 AO; Mittel des Vereins dürfen nur satzungsgemäß verwendet werden. Dies ergibt sich aus der aktuellen Satzung.</p>
+						</li>
+					</ol>
+				</section>
+			</div>
+			<div class="mt-8 flex flex-col items-center justify-between gap-4 border-t border-dashed border-[#C8BDAE]/70 pt-6 sm:flex-row">
+				<p class="text-xs uppercase tracking-[0.3em] text-[#B6A423]">Danke für Ihr Interesse</p>
+				<button class="button-outline px-6 py-3 text-xs font-semibold uppercase tracking-[0.35em]" data-legal-modal-close type="button">
+					Fenster schließen
+				</button>
+			</div>
+		</div>
+	</div>
+
+	<div aria-hidden="true" class="modal-overlay" data-join-modal>
+		<div class="modal-overlay__backdrop" data-join-modal-close></div>
+		<div
+			aria-labelledby="join-modal-title"
+			aria-modal="true"
+			class="modal-overlay__panel text-[#1E2E5A]"
+			role="dialog"
+			tabindex="-1"
+		>
+			<div class="flex items-start justify-between gap-4">
+				<div>
+					<p class="text-xs font-semibold uppercase tracking-[0.35em] text-[#B6A423]" data-i18n="header.nav.mitmachen">
+						{locale.header.nav.mitmachen}
+					</p>
+					<h4 class="mt-2 text-2xl font-semibold" data-i18n="join.modal.title" id="join-modal-title">
+						{locale.join.modal?.title || locale.join.title}
+					</h4>
+				</div>
+				<button aria-label="Modal schließen" class="text-2xl text-[#1E2E5A]" data-join-modal-close type="button">
+					<i class="fa-solid fa-xmark"></i>
+				</button>
+			</div>
+			<p class="mt-4 text-sm" data-i18n="join.modal.intro">
+				{locale.join.modal?.intro}
+			</p>
+			<div class="mt-2 rounded-2xl bg-[#FDFBF7] p-4 text-sm text-[#243F8F]" data-i18n="join.modal.membershipNote">
+				{locale.join.modal?.membershipNote}
+			</div>
+			<form class="mt-6 space-y-4" data-form-mailer="membership" novalidate>
+				<label class="block text-sm">
+					<span class="mb-1 block text-xs uppercase tracking-[0.35em]" data-i18n="join.modal.fields.name">
+						{locale.join.modal?.fields.name}
+					</span>
+					<input
+						class="w-full rounded-2xl border border-[#C8BDAE] px-4 py-3"
+						data-i18n-placeholder="join.modal.placeholders.name"
+						name="name"
+						placeholder={locale.join.modal?.placeholders.name}
+						required
+						type="text"
+					/>
+				</label>
+				<label class="block text-sm">
+					<span class="mb-1 block text-xs uppercase tracking-[0.35em]" data-i18n="join.modal.fields.email">
+						{locale.join.modal?.fields.email}
+					</span>
+					<input
+						class="w-full rounded-2xl border border-[#C8BDAE] px-4 py-3"
+						data-i18n-placeholder="join.modal.placeholders.email"
+						name="email"
+						placeholder={locale.join.modal?.placeholders.email}
+						required
+						type="email"
+					/>
+				</label>
+				<label class="block text-sm">
+					<span class="mb-1 block text-xs uppercase tracking-[0.35em]" data-i18n="join.modal.fields.phone">
+						{locale.join.modal?.fields.phone}
+					</span>
+					<input
+						class="w-full rounded-2xl border border-[#C8BDAE] px-4 py-3"
+						data-i18n-placeholder="join.modal.placeholders.phone"
+						name="phone"
+						placeholder={locale.join.modal?.placeholders.phone}
+						type="tel"
+					/>
+				</label>
+				<label class="block text-sm">
+					<span class="mb-1 block text-xs uppercase tracking-[0.35em]" data-i18n="join.modal.fields.message">
+						{locale.join.modal?.fields.message}
+					</span>
+					<textarea
+						class="min-h-[140px] w-full rounded-2xl border border-[#C8BDAE] px-4 py-3"
+						data-i18n-placeholder="join.modal.placeholders.message"
+						name="message"
+						placeholder={locale.join.modal?.placeholders.message}
+						required
+					></textarea>
+				</label>
+				<div class="space-y-3 rounded-2xl bg-[#fdfbf7] p-4 text-sm">
+					<label class="flex items-start gap-3">
+						<input class="mt-1" name="memberConsent" required type="checkbox" value="Ja" />
+						<span data-i18n="join.modal.checkboxes.member">{locale.join.modal?.checkboxes.member}</span>
+					</label>
+					<label class="flex items-start gap-3">
+						<input class="mt-1" name="privacyConsent" required type="checkbox" value="Ja" />
+						<span data-i18n="join.modal.checkboxes.privacy">{locale.join.modal?.checkboxes.privacy}</span>
+					</label>
+				</div>
+				<p class="form-status" data-form-status role="status"></p>
+				<div class="flex flex-col gap-3 sm:flex-row">
+					<button class="button-primary flex-1 border border-transparent px-6 py-3 text-xs font-semibold uppercase tracking-[0.35em]" data-i18n="join.modal.submit" type="submit">
+						{locale.join.modal?.submit}
+					</button>
+					<button class="button-outline flex-1 px-6 py-3 text-xs font-semibold uppercase tracking-[0.35em]" data-i18n="join.modal.cancel" data-join-modal-close type="button">
+						{locale.join.modal?.cancel}
+					</button>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	<script id="translations-data" type="application/json" set:html={JSON.stringify(languages)}></script>
+
+	<script>
+	(() => {
+		const toggles = document.querySelectorAll('[data-mobile-toggle]');
+		const menu = document.querySelector('[data-mobile-menu]');
+
+		if (!toggles.length || !menu) return;
+
+		const setState = (expanded) => {
+			toggles.forEach((toggle) => toggle.setAttribute('aria-expanded', expanded.toString()));
+			menu.classList.toggle('hidden', !expanded);
+		};
+
+		toggles.forEach((toggle) => {
+			toggle.addEventListener('click', () => {
+				const current = toggle.getAttribute('aria-expanded') === 'true';
+				setState(!current);
+			});
+		});
+
+		menu.querySelectorAll('a').forEach((link) => {
+			link.addEventListener('click', () => {
+				if (window.innerWidth < 1024) {
+					setState(false);
+				}
+			});
+		});
+
+		window.addEventListener('resize', () => {
+			setState(window.innerWidth >= 1024);
+		});
+
+		setState(window.innerWidth >= 1024);
+	})();
+
+	(() => {
+		const header = document.querySelector('[data-site-header]');
+		if (!header) return;
+
+		let compact = false;
+		let rafId = null;
+
+		const updateState = () => {
+			rafId = null;
+			const isMobile = window.innerWidth < 1024;
+			const shouldCompact = isMobile && window.scrollY > 80;
+			if (shouldCompact === compact) return;
+			compact = shouldCompact;
+			header.classList.toggle('site-header--compact', shouldCompact);
+		};
+
+		const requestTick = () => {
+			if (rafId !== null) return;
+			rafId = requestAnimationFrame(updateState);
+		};
+
+		window.addEventListener('scroll', requestTick, { passive: true });
+		window.addEventListener('resize', requestTick);
+		updateState();
+	})();
+
+	(() => {
+		const translationsEl = document.getElementById('translations-data');
+		if (!translationsEl) return;
+
+		const translations = JSON.parse(translationsEl.textContent);
+		window.__translations = translations;
+		const langButtons = document.querySelectorAll('[data-lang]');
+		let currentLang = document.documentElement.lang || 'de';
+
+		const getValue = (object, path) =>
+			path.split('.').reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : undefined), object);
+
+		window.__getTranslation = (lang, path) => {
+			const locale = translations[lang];
+			if (!locale) return undefined;
+			return getValue(locale, path);
+		};
+
+		const updateButtons = (lang) => {
+			langButtons.forEach((btn) => {
+				const active = btn.dataset.lang === lang;
+				btn.classList.toggle('lang-button--active', active);
+			});
+		};
+
+		const applyLanguage = (lang) => {
+			const locale = translations[lang];
+			if (!locale) return;
+
+			currentLang = lang;
+			document.documentElement.setAttribute('lang', lang);
+
+			document.querySelectorAll('[data-i18n]').forEach((el) => {
+				const value = getValue(locale, el.dataset.i18n);
+				if (typeof value === 'string') {
+					el.textContent = value;
+				}
+			});
+
+			document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+				const value = getValue(locale, el.dataset.i18nPlaceholder);
+				if (typeof value === 'string') {
+					el.setAttribute('placeholder', value);
+				}
+			});
+		};
+
+		langButtons.forEach((btn) => {
+			btn.addEventListener('click', () => {
+				const lang = btn.dataset.lang;
+				if (lang && lang !== currentLang) {
+					applyLanguage(lang);
+					updateButtons(lang);
+				}
+			});
+		});
+
+		applyLanguage(currentLang);
+		updateButtons(currentLang);
+	})();
+
+	(() => {
+		const navLinks = document.querySelectorAll('[data-nav-link]');
+		if (!navLinks.length) return;
+
+		const targets = Array.from(navLinks)
+			.map((link) => {
+				const id = link.dataset.sectionTarget;
+				const section = document.getElementById(id);
+				return section ? { id, section, link } : null;
+			})
+			.filter(Boolean);
+
+		if (!targets.length) return;
+
+		let activeId = null;
+
+		const setActive = (id) => {
+			if (activeId === id) return;
+			activeId = id;
+			navLinks.forEach((link) => {
+				link.classList.toggle('nav-link--active', link.dataset.sectionTarget === id);
+			});
+		};
+
+		const observer = new IntersectionObserver(
+			(entries) => {
+				entries.forEach((entry) => {
+					if (entry.isIntersecting) {
+						setActive(entry.target.id);
+					}
+				});
+			},
+			{
+				rootMargin: '-55% 0px -40% 0px',
+				threshold: [0.1, 0.5, 1],
+			},
+		);
+
+		targets.forEach(({ section }) => observer.observe(section));
+
+		const initial = targets.find(({ section }) => section.getBoundingClientRect().top >= 0);
+		if (initial) {
+			setActive(initial.id);
+		}
+	})();
+
+		(() => {
+			const initModal = (modalSelector, openSelector, closeSelector) => {
+				const modal = document.querySelector(modalSelector);
+				if (!modal) return;
+				const dialog = modal.querySelector('[role="dialog"]');
+				const openers = document.querySelectorAll(openSelector);
+				const closers = modal.querySelectorAll(closeSelector);
+				let isOpen = false;
+
+				const handleKeydown = (event) => {
+					if (event.key === 'Escape') {
+						setState(false);
+					}
+				};
+
+				const setState = (open) => {
+					if (isOpen === open) return;
+					isOpen = open;
+					modal.setAttribute('aria-hidden', (!open).toString());
+					document.body.classList.toggle('overflow-hidden', open);
+					if (open) {
+						dialog?.focus();
+						document.addEventListener('keydown', handleKeydown);
+					} else {
+						document.removeEventListener('keydown', handleKeydown);
+					}
+				};
+
+				openers.forEach((trigger) => {
+					trigger.addEventListener('click', (event) => {
+						event.preventDefault();
+						setState(true);
+					});
+				});
+
+				closers.forEach((trigger) => {
+					trigger.addEventListener('click', (event) => {
+						event.preventDefault();
+						setState(false);
+					});
+				});
+
+				modal.addEventListener('click', (event) => {
+					if (event.target === modal) {
+						setState(false);
+					}
+				});
+			};
+
+			const initAll = () => {
+				initModal('[data-legal-modal]', '[data-legal-modal-open]', '[data-legal-modal-close]');
+				initModal('[data-join-modal]', '[data-join-modal-open]', '[data-join-modal-close]');
+			};
+
+			if (document.readyState === 'loading') {
+				document.addEventListener('DOMContentLoaded', initAll);
+			} else {
+				initAll();
+			}
+		})();
+
+	(() => {
+		const initMediaLightbox = () => {
+			const lightbox = document.querySelector('[data-media-lightbox]');
+			if (!lightbox) return;
+			const image = lightbox.querySelector('[data-media-image]');
+			const closeBtn = lightbox.querySelector('[data-media-close]');
+			let isOpen = false;
+
+			const setState = (open) => {
+				if (isOpen === open) return;
+				isOpen = open;
+				lightbox.classList.toggle('media-lightbox--active', open);
+				lightbox.setAttribute('aria-hidden', (!open).toString());
+				document.body.classList.toggle('overflow-hidden', open);
+				if (open) {
+					document.addEventListener('keydown', handleKeydown);
+				} else {
+					document.removeEventListener('keydown', handleKeydown);
+				}
+			};
+
+			const handleKeydown = (event) => {
+				if (event.key === 'Escape') {
+					setState(false);
+				}
+			};
+
+			document.addEventListener('click', (event) => {
+				const opener = event.target?.closest?.('[data-media-open]');
+				if (opener) {
+					event.preventDefault();
+					const src = opener.dataset.mediaSrc;
+					const alt = opener.dataset.mediaAlt || '';
+					if (image && src) {
+						image.src = src;
+						image.alt = alt;
+						setState(true);
+					}
+					return;
+				}
+
+				const closer = event.target?.closest?.('[data-media-close]');
+				if (closer) {
+					event.preventDefault();
+					setState(false);
+				}
+			});
+
+			lightbox.addEventListener('click', (event) => {
+				if (event.target === lightbox) {
+					setState(false);
+				}
+			});
+		};
+
+		if (document.readyState === 'loading') {
+			document.addEventListener('DOMContentLoaded', initMediaLightbox);
+		} else {
+			initMediaLightbox();
+		}
+	})();
+
+	(() => {
+		const resolveTranslations = () => {
+			if (window.__translations) return window.__translations;
+			const el = document.getElementById('translations-data');
+			if (!el) return null;
+			try {
+				return JSON.parse(el.textContent);
+			} catch {
+				return null;
+			}
+		};
+
+		const translations = resolveTranslations();
+
+		const getValue = (object, path) =>
+			path.split('.').reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : undefined), object);
+
+		const getLocaleString = (lang, key, fallback) => {
+			if (!translations) return fallback;
+			const locale = translations[lang];
+			if (!locale) return fallback;
+			const value = getValue(locale, key);
+			return typeof value === 'string' ? value : fallback;
+		};
+
+		const initFormMailer = () => {
+			const { body } = document;
+			if (!body) return;
+			const forms = body.querySelectorAll('[data-form-mailer]');
+			if (!forms.length) return;
+
+			const getLocale = () => document.documentElement.lang || 'de';
+
+			const setStatus = (element, message, state) => {
+				if (!element) return;
+				element.textContent = message || '';
+				element.classList.remove('form-status--success', 'form-status--error');
+				if (state === 'success') {
+					element.classList.add('form-status--success');
+				} else if (state === 'error') {
+					element.classList.add('form-status--error');
+				}
+			};
+
+			forms.forEach((form) => {
+				form.addEventListener('submit', async (event) => {
+					event.preventDefault();
+					const formType = form.dataset.formMailer;
+					if (!formType) return;
+
+					const statusEl = form.querySelector('[data-form-status]');
+					const submitButton = form.querySelector('[type="submit"]');
+					const lang = getLocale();
+					const sendingText = getLocaleString(lang, 'forms.status.sending', 'Wir senden deine Nachricht ...');
+
+					setStatus(statusEl, sendingText, 'idle');
+					submitButton?.setAttribute('disabled', 'true');
+
+					try {
+						const formData = new FormData(form);
+						const payload = {};
+						formData.forEach((value, key) => {
+							if (typeof value === 'string') {
+								payload[key] = value.trim();
+							}
+						});
+
+						if (!payload.locale) {
+							payload.locale = getLocale();
+						}
+
+						const response = await fetch('/send-mail.php', {
+							method: 'POST',
+							headers: { 'Content-Type': 'application/json' },
+							body: JSON.stringify({ type: formType, data: payload }),
+						});
+
+						const result = await response.json().catch(() => ({}));
+						const errorFallback = getLocaleString(lang, 'forms.status.error', 'Es gab ein Problem beim Senden.');
+						if (!response.ok) {
+							throw new Error(result?.message || errorFallback);
+						}
+
+						form.reset();
+						const successText = getLocaleString(lang, 'forms.status.success', 'Vielen Dank! Wir melden uns.');
+						setStatus(statusEl, result?.message || successText, 'success');
+					} catch (error) {
+						const errorFallback = getLocaleString(lang, 'forms.status.error', 'Es gab ein Problem beim Senden.');
+						const message = error instanceof Error ? error.message : errorFallback;
+						setStatus(statusEl, message, 'error');
+					} finally {
+						submitButton?.removeAttribute('disabled');
+					}
+				});
+			});
+		};
+
+		if (document.readyState === 'loading') {
+			document.addEventListener('DOMContentLoaded', initFormMailer);
+		} else {
+			initFormMailer();
+		}
+	})();
+	</script>
+</Layout>

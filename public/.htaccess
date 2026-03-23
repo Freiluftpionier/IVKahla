@@ -2,18 +2,6 @@
 SetEnv TARGET_EMAIL "info@kahla-international.de"
 SetEnv MAIL_FROM "Internationaler Verein Kahla e.V. <info@kahla-international.de>"
 
-# ---- Wartungsmodus aktivieren ----
-ErrorDocument 503 /maintenance/
-
-<IfModule mod_rewrite.c>
-  RewriteEngine On
-
-  RewriteCond %{REQUEST_URI} !^/maintenance/?$ [NC]
-  RewriteCond %{REQUEST_URI} !^/maintenance/index\.html$ [NC]
-  RewriteCond %{REQUEST_URI} !^/robots\.txt$ [NC]
-  RewriteRule ^ - [R=503,L]
-</IfModule>
-
 # ---- Caching aktivieren ----
 <IfModule mod_expires.c>
   ExpiresActive On
